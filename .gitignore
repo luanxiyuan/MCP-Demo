@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Milvus/ChromaDB data
+rag/chroma_db/
+
+# Environment
+.env
+
+# Logs
+*.log
+
+# Anaconda
+*.conda
+*.egg-info/
+
+# Others
+*.sqlite3
+
