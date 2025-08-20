@@ -2,6 +2,7 @@
 from pymilvus import connections, Collection, CollectionSchema, FieldSchema, DataType, utility
 import chunk
 import dashscope
+import deepseek_tool
 
 EMBEDDING_DIM = 1536  # 假设嵌入维度
 COLLECTION_NAME = "rag_demo_milvus"
@@ -93,7 +94,14 @@ def query_db(query_text, top_k=3):
 
 if __name__ == "__main__":
     # create_db()
-    res = query_db("令狐冲领悟到了什么魔法？", top_k=3)
-    for i, text in enumerate(res):
-        print(f"Result {i+1}: {text}")
-        print("=" * 50)
+    question = "令狐冲领悟到了什么魔法？"
+    res = query_db(question, top_k=3)
+    prompt = "Please answer the question based on the following context:\n"
+    prompt += "Question: " + question + "\n"
+    prompt += "Context:\n"
+    for text in enumerate(res):
+        prompt += f"{text}\n"
+    print(prompt)
+    # 这里使用deepseek-chat模型进行问答
+    chat_res = deepseek_tool.chat(prompt)
+    print(chat_res)
